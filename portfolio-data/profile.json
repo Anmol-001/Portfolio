@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "lastSyncedAt": "2026-08-25",
+  "provenance": {
+    "primarySource": "https://github.com/Anmol-001",
+    "scope": "Public GitHub profile, public repositories, repository metadata, and repository README files",
+    "verificationNote": "Project capabilities are self-documented in their repositories and have not yet been independently code-audited. GitHub counts and activity are dynamic."
+  },
+  "resume": {
+    "localPath": "output/pdf/Anmol-Kumar-Resume.pdf",
+    "originalFilename": "AK Updated.pdf",
+    "storedAt": "2026-08-25",
+    "sha256": "06B7980320371F6A4FF132E9014B676A8399D663D6A90C7B21F2E385131D9909",
+    "storageMode": "unchanged byte-for-byte copy",
+    "contentMergedIntoPortfolioData": false,
+    "note": "The resume is preserved as a source document. Review its claims with Anmol before using them as published portfolio or recruiter-bot content."
+  },
+  "media": {
+    "introductionPhoto": {
+      "localPath": "portfolio-data/media/anmol-kumar-introduction.jpeg",
+      "originalFilename": "DP.jpeg",
+      "storedAt": "2026-08-25",
+      "sha256": "34E3E088F426B088F6CEFAA8BF40A031DA93C466EF7F33320995853B0193F1AA",
+      "storageMode": "unchanged byte-for-byte copy",
+      "width": 1254,
+      "height": 1254,
+      "aspectRatio": "1:1",
+      "intendedUse": "Portfolio introduction card",
+      "altText": "Portrait of Anmol Kumar smiling in a navy suit and white shirt.",
+      "optimizationStatus": "Original source only; responsive WebP or AVIF variants have not been generated yet."
+    }
+  },
+  "profile": {
+    "name": "Anmol Kumar",
+    "githubUsername": "Anmol-001",
+    "githubUrl": "https://github.com/Anmol-001",
+    "publicBio": "🎯 Focusing",
+    "currentlyLearning": [
+      "MERN Stack"
+    ]
+  },
+  "contact": {
+    "email": {
+      "value": "anmolkumar2003.work@gmail.com",
+      "source": "GitHub profile README",
+      "verifiedPublic": true
+    },
+    "linkedin": {
+      "url": "https://www.linkedin.com/in/anmol-kumar-17a292137/",
+      "source": "GitHub profile README",
+      "verifiedPublic": true
+    },
+    "x": {
+      "url": "https://x.com/AnmolKu07678666",
+      "source": "GitHub profile README",
+      "verifiedPublic": true
+    },
+    "discord": {
+      "url": "https://discord.com/channels/@me",
+      "handle": null,
+      "source": "GitHub profile README badge target",
+      "verifiedPublic": false,
+      "note": "This is a generic Discord route, not a shareable profile or username. Replace it after Anmol supplies the exact public handle or invite URL."
+    }
+  },
+  "declaredSkills": [
+    "C++",
+    "Python",
+    "HTML",
+    "CSS",
+    "Tailwind CSS",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "MySQL",
+    "Postman"
+  ],
+  "featuredProjectOrder": [
+    "meetspace",
+    "docask",
+    "peerflow",
+    "spidey-tracker"
+  ],
+  "repositories": [
+    {
+      "id": "meetspace",
+      "name": "MeetSpace",
+      "type": "project",
+      "portfolioTier": "featured",
+      "url": "https://github.com/Anmol-001/MeetSpace",
+      "demoUrl": null,
+      "primaryGitHubLanguage": "TypeScript",
+      "createdAt": "2026-08-11T23:01:26Z",
+      "lastPushedAt": "2026-08-15T06:01:54Z",
+      "summary": "A real-time collaborative developer workspace combining code editing, execution, communication, and visual collaboration.",
+      "documentedTechnologies": [
+        "Go",
+        "React",
+        "Vite",
+        "TypeScript",
+        "PostgreSQL",
+        "WebSockets",
+        "WebRTC",
+        "Pion",
+        "Monaco Editor",
+        "Piston",
+        "Konva",
+        "JWT",
+        "RBAC"
+      ],
+      "documentedCapabilities": [
+        "Project membership and role-based access",
+        "Collaborative file workspace and code editor",
+        "JavaScript, Python, and Go code execution",
+        "WebSocket-based real-time collaboration",
+        "Collaborative whiteboard",
+        "Pion-based WebRTC SFU voice communication"
+      ],
+      "recruiterQuestions": [
+        "Have you built a real-time collaboration product?",
+        "What experience do you have with Go, WebSockets, or WebRTC?",
+        "Have you worked on developer tools or collaborative editors?",
+        "Can you show work involving system design and role-based access?"
+      ],
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "docask",
+      "name": "DocAsk",
+      "type": "project",
+      "portfolioTier": "featured",
+      "url": "https://github.com/Anmol-001/DocAsk",
+      "demoUrl": "https://doc-ask-pi.vercel.app",
+      "primaryGitHubLanguage": "TypeScript",
+      "createdAt": "2025-06-06T17:45:22Z",
+      "lastPushedAt": "2026-08-11T18:38:12Z",
+      "summary": "A full-stack AI PDF question-answering application using retrieval-augmented generation, citations, authentication, and conversational memory.",
+      "documentedTechnologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Radix UI",
+        "Node.js",
+        "Express.js",
+        "MongoDB Atlas",
+        "MongoDB Atlas Vector Search",
+        "LangChain",
+        "Gemini",
+        "JWT"
+      ],
+      "documentedCapabilities": [
+        "Secure authentication",
+        "PDF ingestion and asynchronous processing",
+        "Context-grounded answers with citations",
+        "Conversational memory",
+        "Multi-tenant data isolation",
+        "Rate limiting"
+      ],
+      "recruiterQuestions": [
+        "Have you built an AI or RAG application?",
+        "What experience do you have with vector search and LLMs?",
+        "Can you show a secure full-stack TypeScript project?",
+        "Have you handled multi-tenant data or authentication?"
+      ],
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "peerflow",
+      "name": "PeerFlow",
+      "type": "project",
+      "portfolioTier": "featured",
+      "url": "https://github.com/Anmol-001/PeerFlow",
+      "demoUrl": null,
+      "primaryGitHubLanguage": "Python",
+      "createdAt": "2026-08-09T18:18:38Z",
+      "lastPushedAt": "2026-08-09T18:26:05Z",
+      "summary": "A desktop peer-to-peer LAN file-sharing and messaging application with discovery, resumable transfers, and integrity checks.",
+      "documentedTechnologies": [
+        "Python",
+        "PyQt5",
+        "TinyDB",
+        "TCP sockets",
+        "Threading",
+        "Custom network protocol"
+      ],
+      "documentedCapabilities": [
+        "Peer discovery and presence",
+        "LAN file search",
+        "Direct peer-to-peer file transfer",
+        "Resumable downloads",
+        "File integrity verification",
+        "Peer-to-peer messaging",
+        "Transfer dashboard and shared folders",
+        "42 documented passing tests"
+      ],
+      "recruiterQuestions": [
+        "Have you built a networking or peer-to-peer application?",
+        "What desktop applications have you developed?",
+        "Can you show work involving TCP sockets or custom protocols?",
+        "How do you test reliability in file-transfer systems?"
+      ],
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "spidey-tracker",
+      "name": "spidey-tracker",
+      "type": "project",
+      "portfolioTier": "featured",
+      "url": "https://github.com/Anmol-001/spidey-tracker",
+      "demoUrl": null,
+      "primaryGitHubLanguage": "TypeScript",
+      "license": "MIT",
+      "createdAt": "2026-08-03T17:38:54Z",
+      "lastPushedAt": "2026-08-08T17:04:32Z",
+      "summary": "A full-stack MERN monorepo for sighting and incident tracking, designed with reusable domain architecture and security-focused defaults.",
+      "documentedTechnologies": [
+        "React 18",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Zod",
+        "JWT",
+        "bcrypt",
+        "npm workspaces",
+        "Husky",
+        "lint-staged"
+      ],
+      "documentedCapabilities": [
+        "Authentication and role-based access",
+        "Layered controller, service, and model architecture",
+        "Request validation and structured error handling",
+        "Incident-domain foundation",
+        "Product, system, database, API, roadmap, and testing documentation"
+      ],
+      "statusNote": "The README describes incident retrieval as in progress and lists uploads, maps, real-time updates, analytics, and deployment as planned work.",
+      "recruiterQuestions": [
+        "Can you show a well-architected MERN application?",
+        "What experience do you have with authentication and RBAC?",
+        "How do you structure and document a full-stack project?",
+        "Have you designed validated REST APIs in TypeScript?"
+      ],
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "gemini-chatbot",
+      "name": "Gemini-Chatbot",
+      "type": "project",
+      "portfolioTier": "supporting",
+      "url": "https://github.com/Anmol-001/Gemini-Chatbot",
+      "demoUrl": "https://gemini-chatbot-rho-rouge.vercel.app",
+      "primaryGitHubLanguage": "CSS",
+      "license": "MIT",
+      "createdAt": "2026-01-27T00:00:00Z",
+      "summary": "A Gemini interface clone built with HTML, CSS, and JavaScript.",
+      "documentedTechnologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "recruiterQuestions": [
+        "Can you show a frontend interface built without a framework?",
+        "What UI cloning or visual implementation work have you done?"
+      ],
+      "evidence": "Repository metadata and short README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "movie-recommendation-system",
+      "name": "Movierecommendationsystem",
+      "type": "project",
+      "portfolioTier": "supporting",
+      "url": "https://github.com/Anmol-001/Movierecommendationsystem",
+      "demoUrl": "https://movierecommendationsystem-three.vercel.app",
+      "primaryGitHubLanguage": "Jupyter Notebook",
+      "createdAt": "2024-04-27T00:00:00Z",
+      "lastPushedAt": "2025-01-12T00:00:00Z",
+      "summary": "A project-based learning repository for a movie recommendation system created for Essentials of Data Science.",
+      "documentedTechnologies": [
+        "Jupyter Notebook",
+        "Data Science",
+        "Recommendation Systems"
+      ],
+      "recruiterQuestions": [
+        "Have you worked on recommendation systems or data science?",
+        "Can you show a machine-learning-related academic project?"
+      ],
+      "evidence": "Repository metadata and short README; implementation details still need code review",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "bootstrap-landing-page",
+      "name": "Landing-page-using-Bootstrap",
+      "type": "project",
+      "portfolioTier": "supporting",
+      "url": "https://github.com/Anmol-001/Landing-page-using-Bootstrap",
+      "demoUrl": null,
+      "primaryGitHubLanguage": "HTML",
+      "defaultBranch": "master",
+      "createdAt": "2025-01-22T00:00:00Z",
+      "lastPushedAt": "2025-01-22T00:00:00Z",
+      "summary": "A landing-page implementation using Bootstrap.",
+      "documentedTechnologies": [
+        "HTML",
+        "Bootstrap"
+      ],
+      "recruiterQuestions": [
+        "Can you show an early responsive landing-page project?",
+        "Have you used Bootstrap?"
+      ],
+      "evidence": "Repository name and metadata; no README was available",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "smart-contract-development",
+      "name": "SmartContractDevelopment",
+      "type": "learning-resource",
+      "portfolioTier": "archive",
+      "url": "https://github.com/Anmol-001/SmartContractDevelopment",
+      "demoUrl": null,
+      "primaryGitHubLanguage": null,
+      "createdAt": "2023-08-13T00:00:00Z",
+      "summary": "A Web3 developer roadmap and learning resource covering blockchain concepts and ecosystem topics.",
+      "documentedTopics": [
+        "Blockchain fundamentals",
+        "Ethereum",
+        "IPFS",
+        "Web3.js",
+        "Blockchain security",
+        "NFTs",
+        "DeFi"
+      ],
+      "portfolioNote": "Do not present this as proof of shipped smart-contract engineering unless a future code review finds original implementation work.",
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    },
+    {
+      "id": "github-profile",
+      "name": "Anmol-001",
+      "type": "profile",
+      "portfolioTier": "internal-source",
+      "url": "https://github.com/Anmol-001/Anmol-001",
+      "demoUrl": "https://github.com/Anmol-001",
+      "primaryGitHubLanguage": null,
+      "createdAt": "2025-01-17T00:00:00Z",
+      "summary": "GitHub profile README repository used as the source for public contact details and declared skills.",
+      "evidence": "Repository metadata and README",
+      "independentCodeReviewCompleted": false
+    }
+  ]
+}

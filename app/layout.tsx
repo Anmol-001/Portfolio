@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const pressStart = Press_Start_2P({
+  variable: "--font-press-start",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og.png",
-        width: 1734,
-        height: 907,
-        alt: "Anmol Kumar — AI products, real-time systems, and full-stack engineering",
+        width: 1731,
+        height: 909,
+        alt: "Anmol Kumar — AI products, real-time systems, and full-stack engineering in a retro computing interface",
       },
     ],
   },
@@ -53,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${jetBrainsMono.variable} ${pressStart.variable}`}
       >
         {children}
       </body>

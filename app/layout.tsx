@@ -1,17 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
-
-const pressStart = Press_Start_2P({
-  variable: "--font-press-start",
-  weight: "400",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -22,6 +10,21 @@ export const metadata: Metadata = {
     "Portfolio of Anmol Kumar, a software engineer building AI products, collaborative systems, and developer tools.",
   alternates: {
     canonical: "/",
+  },
+  icons: {
+    icon: [
+      {
+        url: "/anmol-kumar-introduction.jpg",
+        type: "image/jpeg",
+      },
+    ],
+    shortcut: "/anmol-kumar-introduction.jpg",
+    apple: [
+      {
+        url: "/anmol-kumar-introduction.jpg",
+        type: "image/jpeg",
+      },
+    ],
   },
   openGraph: {
     type: "website",
@@ -53,11 +56,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${jetBrainsMono.variable} ${pressStart.variable}`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

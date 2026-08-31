@@ -25,10 +25,40 @@ type BotReply = {
 
 type ChatMessage = BotReply | { role: "user"; text: string };
 
+function SearchIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      focusable="false"
+      viewBox="0 0 24 24"
+    >
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4 4" />
+    </svg>
+  );
+}
+
 const projects: Project[] = [
   {
-    id: "meetspace",
+    id: "searchlight",
     index: "01",
+    title: "Searchlight",
+    eyebrow: "SEO opportunity intelligence",
+    summary:
+      "A production-shaped SEO intelligence platform that scans a site, researches live search results and competitors, and turns the evidence into a prioritized opportunity report.",
+    proof:
+      "Combines secure bounded crawling, Serper and Google Ads signals, competitor analysis, deterministic scoring, Gemini synthesis, PostgreSQL persistence, and staged background processing.",
+    skills: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini", "SEO Intelligence"],
+    repository: "https://github.com/Anmol-001/SEO-Opportunity-Analyzer",
+    live: "https://searchlight-ten.vercel.app",
+    tone: "acid",
+    interfaceLabel: "SCAN / RESEARCH / PRIORITIZE",
+  },
+  {
+    id: "meetspace",
+    index: "02",
     title: "MeetSpace",
     eyebrow: "Real-time collaborative workspace",
     summary:
@@ -42,7 +72,7 @@ const projects: Project[] = [
   },
   {
     id: "docask",
-    index: "02",
+    index: "03",
     title: "DocAsk",
     eyebrow: "AI document intelligence",
     summary:
@@ -57,7 +87,7 @@ const projects: Project[] = [
   },
   {
     id: "peerflow",
-    index: "03",
+    index: "04",
     title: "PeerFlow",
     eyebrow: "Peer-to-peer desktop systems",
     summary:
@@ -71,7 +101,7 @@ const projects: Project[] = [
   },
   {
     id: "spidey-tracker",
-    index: "04",
+    index: "05",
     title: "spidey-tracker",
     eyebrow: "Secure MERN architecture",
     summary:
@@ -85,14 +115,32 @@ const projects: Project[] = [
   },
 ];
 
+const projectGroups = Array.from(
+  { length: Math.ceil(projects.length / 2) },
+  (_, groupIndex) => [
+    projects[groupIndex * 2],
+    projects[(groupIndex * 2 + 1) % projects.length],
+  ],
+);
+const carouselProjectGroups = [
+  projectGroups[projectGroups.length - 1],
+  ...projectGroups,
+  projectGroups[0],
+];
+
 const prompts = [
+  "What is Anmol building now?",
   "Has Anmol built AI products?",
   "Show me real-time systems work",
   "What is his backend experience?",
-  "Has he worked with networking?",
 ];
 
 const botRoutes = [
+  {
+    terms: ["searchlight", "seo", "search", "serp", "competitor", "keyword", "scanner", "current", "building now"],
+    projectId: "searchlight",
+    text: "Searchlight is Anmol's current project: an SEO opportunity analyzer that combines secure site scanning, search and competitor research, keyword signals, deterministic scoring, and grounded AI synthesis into a prioritized report.",
+  },
   {
     terms: ["ai", "rag", "llm", "gemini", "document", "vector", "langchain"],
     projectId: "docask",
@@ -127,7 +175,7 @@ function findBotReply(question: string): BotReply {
   if (!route || route.score === 0) {
     return {
       role: "bot",
-      text: "I don't have enough verified portfolio evidence to answer that confidently. Try asking about AI, real-time collaboration, backend architecture, networking, or Anmol's featured projects.",
+      text: "I don't have enough verified portfolio evidence to answer that confidently. Try asking about Searchlight, AI, real-time collaboration, backend architecture, networking, or Anmol's featured projects.",
     };
   }
 
@@ -142,6 +190,10 @@ function findBotReply(question: string): BotReply {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeProjectGroupIndex, setActiveProjectGroupIndex] = useState(0);
+  const [carouselPosition, setCarouselPosition] = useState(1);
+  const [carouselTransitionEnabled, setCarouselTransitionEnabled] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const [botOpen, setBotOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -157,6 +209,15 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    const useDarkTheme = savedTheme
+      ? savedTheme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDarkMode(useDarkTheme);
+    document.documentElement.dataset.theme = useDarkTheme ? "dark" : "light";
   }, []);
 
   useEffect(() => {
@@ -188,8 +249,38 @@ export default function Home() {
   }
 
   function jumpToWork(id: string) {
+    const projectIndex = projects.findIndex((project) => project.id === id);
+    if (projectIndex >= 0) {
+      const groupIndex = Math.floor(projectIndex / 2);
+      setCarouselTransitionEnabled(false);
+      setActiveProjectGroupIndex(groupIndex);
+      setCarouselPosition(groupIndex + 1);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => setCarouselTransitionEnabled(true)));
+    }
     setBotOpen(false);
-    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 180);
+    window.setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 180);
+  }
+
+  function moveProject(direction: -1 | 1) {
+    setCarouselTransitionEnabled(true);
+    setActiveProjectGroupIndex((current) => (current + direction + projectGroups.length) % projectGroups.length);
+    setCarouselPosition((current) => current + direction);
+  }
+
+  function finishProjectTransition() {
+    if (carouselPosition !== 0 && carouselPosition !== projectGroups.length + 1) return;
+    setCarouselTransitionEnabled(false);
+    setCarouselPosition(carouselPosition === 0 ? projectGroups.length : 1);
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => setCarouselTransitionEnabled(true)));
+  }
+
+  function toggleTheme() {
+    setDarkMode((current) => {
+      const nextThemeIsDark = !current;
+      document.documentElement.dataset.theme = nextThemeIsDark ? "dark" : "light";
+      window.localStorage.setItem("portfolio-theme", nextThemeIsDark ? "dark" : "light");
+      return nextThemeIsDark;
+    });
   }
 
   return (
@@ -202,11 +293,24 @@ export default function Home() {
           <a href="#work">Work</a>
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
+          <a href="/anmol-kumar-resume.pdf" target="_blank" rel="noreferrer">Resume</a>
           <a href="#contact">Contact</a>
         </nav>
-        <button className="ask-button" type="button" onClick={() => setBotOpen(true)} aria-haspopup="dialog">
-          <span className="ask-spark">✦</span> Ask Anmol
-        </button>
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
+            aria-pressed={darkMode}
+          >
+            <span className="theme-toggle-icon" aria-hidden="true">◐</span>
+            <span className="theme-toggle-label">{darkMode ? "Light" : "Dark"}</span>
+          </button>
+          <button className="ask-button" type="button" onClick={() => setBotOpen(true)} aria-haspopup="dialog">
+            <SearchIcon className="ask-search-icon" /> Ask Anmol
+          </button>
+        </div>
       </header>
 
       <section className="hero" id="top">
@@ -236,8 +340,8 @@ export default function Home() {
         <aside className="identity-card" aria-label="Introduction to Anmol Kumar">
           <div className="portrait-wrap">
             <img
-              src="/anmol-kumar-introduction.jpeg"
-              alt="Portrait of Anmol Kumar smiling in a navy suit and white shirt"
+              src="/anmol-kumar-introduction.jpg"
+              alt="Pixel art portrait of Anmol Kumar smiling and wearing glasses"
             />
             <span className="portrait-index">01 / INTRO</span>
           </div>
@@ -275,54 +379,112 @@ export default function Home() {
         <div className="work-heading reveal">
           <div>
             <p className="section-kicker">Selected work · 2025—2026</p>
-            <h2 id="work-title">Four systems.<br />Four kinds of proof.</h2>
+            <h2 id="work-title">Five systems.<br />Five kinds of proof.</h2>
           </div>
           <p>
             Each project is matched to the engineering question it answers best.
-            Scroll through the stack or ask the portfolio for a direct route.
+            Move through the paired sets or ask the portfolio for a direct route.
           </p>
         </div>
 
-        <div className="project-stack">
-          {projects.map((project, index) => (
-            <article
-              className={`project-card project-${project.tone}`}
-              id={project.id}
-              key={project.id}
-              style={{ "--stack-index": index } as React.CSSProperties}
-            >
-              <div className="project-copy">
-                <div className="project-number">{project.index} / 04</div>
-                <p className="project-eyebrow">{project.eyebrow}</p>
-                <h3>{project.title}</h3>
-                <p className="project-summary">{project.summary}</p>
-                <p className="project-proof"><span>Evidence</span>{project.proof}</p>
-                <ul className="skill-list" aria-label={`${project.title} technologies`}>
-                  {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
-                </ul>
-                <div className="project-links">
-                  {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live product ↗</a>}
-                  <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
-                </div>
-              </div>
+        <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+          <div className="project-carousel-controls">
+            <p className="project-carousel-status" aria-live="polite" aria-atomic="true">
+              <span>Set {String(activeProjectGroupIndex + 1).padStart(2, "0")} / {String(projectGroups.length).padStart(2, "0")}</span>
+              {projectGroups[activeProjectGroupIndex].map((project) => project.title).join(" + ")}
+            </p>
+          </div>
 
-              <div className="project-visual" aria-hidden="true">
-                <div className="visual-topbar">
-                  <span>{project.interfaceLabel}</span><i /><i /><i />
-                </div>
-                <div className="visual-canvas">
-                  <div className="visual-sidebar">
-                    <i /><i /><i /><i />
+          <div className="project-carousel-stage">
+            <button
+              className="project-carousel-arrow project-carousel-arrow-previous"
+              type="button"
+              onClick={() => moveProject(-1)}
+              aria-label="Show previous project pair"
+            >
+              ←
+            </button>
+
+            <div className="project-carousel-viewport">
+              <div
+                className={`project-carousel-track ${carouselTransitionEnabled ? "" : "is-snapping"}`}
+                onTransitionEnd={finishProjectTransition}
+                style={{
+                  transform: `translateX(-${carouselPosition * 100}%)`,
+                }}
+              >
+              {carouselProjectGroups.map((projectGroup, index) => {
+                const isClone = index === 0 || index === carouselProjectGroups.length - 1;
+                const groupIndex = index - 1;
+                const isHidden = isClone || groupIndex !== activeProjectGroupIndex;
+
+                return (
+                  <div
+                    aria-hidden={isHidden}
+                    aria-label={`Project set ${((groupIndex + projectGroups.length) % projectGroups.length) + 1} of ${projectGroups.length}`}
+                    className="project-carousel-group"
+                    inert={isHidden ? true : undefined}
+                    key={`project-group-${index}`}
+                    role="group"
+                  >
+                    {projectGroup.map((project, projectPosition) => {
+                      const projectIndex = projects.findIndex((item) => item.id === project.id);
+                      const hasCanonicalId = !isClone && groupIndex === Math.floor(projectIndex / 2);
+
+                      return (
+                        <article
+                          className={`project-card project-${project.tone}`}
+                          id={hasCanonicalId ? project.id : undefined}
+                          key={`${project.id}-${index}-${projectPosition}`}
+                        >
+                          <div className="project-copy">
+                            <div className="project-number">{project.index} / {String(projects.length).padStart(2, "0")}</div>
+                            <p className="project-eyebrow">{project.eyebrow}</p>
+                            <h3>{project.title}</h3>
+                            <p className="project-summary">{project.summary}</p>
+                            <p className="project-proof"><span>Evidence</span>{project.proof}</p>
+                            <ul className="skill-list" aria-label={`${project.title} technologies`}>
+                              {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                            </ul>
+                            <div className="project-links">
+                              {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live product ↗</a>}
+                              <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
+                            </div>
+                          </div>
+
+                          <div className="project-visual" aria-hidden="true">
+                            <div className="visual-topbar">
+                              <span>{project.interfaceLabel}</span><i /><i /><i />
+                            </div>
+                            <div className="visual-canvas">
+                              <div className="visual-sidebar">
+                                <i /><i /><i /><i />
+                              </div>
+                              <div className="visual-main">
+                                <span className="visual-command">{project.title.toUpperCase()} / ACTIVE</span>
+                                <div className="visual-lines"><i /><i /><i /><i /><i /></div>
+                                <div className="visual-signal"><b /><b /><b /></div>
+                              </div>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
-                  <div className="visual-main">
-                    <span className="visual-command">{project.title.toUpperCase()} / ACTIVE</span>
-                    <div className="visual-lines"><i /><i /><i /><i /><i /></div>
-                    <div className="visual-signal"><b /><b /><b /></div>
-                  </div>
-                </div>
+                );
+              })}
               </div>
-            </article>
-          ))}
+            </div>
+
+            <button
+              className="project-carousel-arrow project-carousel-arrow-next"
+              type="button"
+              onClick={() => moveProject(1)}
+              aria-label="Show next project pair"
+            >
+              →
+            </button>
+          </div>
         </div>
       </section>
 
@@ -367,7 +529,7 @@ export default function Home() {
 
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div className="about-portrait reveal">
-          <img src="/anmol-kumar-introduction.jpeg" alt="Anmol Kumar" />
+          <img src="/anmol-kumar-introduction.jpg" alt="Pixel art portrait of Anmol Kumar" />
           <span>ANMOL KUMAR · BENGALURU</span>
         </div>
         <div className="about-copy reveal">
@@ -401,7 +563,10 @@ export default function Home() {
         <div className="bot-layer" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setBotOpen(false)}>
           <section className="bot-panel" role="dialog" aria-modal="true" aria-labelledby="bot-title">
             <header className="bot-header">
-              <div><span className="availability-dot" /><div><p>Portfolio intelligence</p><h2 id="bot-title">Ask Anmol</h2></div></div>
+              <div>
+                <span className="bot-search-mark"><SearchIcon className="bot-search-icon" /></span>
+                <div><p>Portfolio intelligence</p><h2 id="bot-title">Ask Anmol</h2></div>
+              </div>
               <button type="button" onClick={() => setBotOpen(false)} aria-label="Close Ask Anmol">×</button>
             </header>
 

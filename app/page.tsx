@@ -40,6 +40,22 @@ function SearchIcon({ className = "" }: { className?: string }) {
   );
 }
 
+function GitHubIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+      <path d="M5.4 7.5A2.1 2.1 0 1 0 5.4 3.3a2.1 2.1 0 0 0 0 4.2ZM3.6 20.7h3.6V9.1H3.6v11.6ZM9.5 9.1h3.4v1.6h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.4H17v-5.67c0-1.35-.03-3.1-1.89-3.1-1.89 0-2.18 1.48-2.18 3v5.77H9.5V9.1Z" />
+    </svg>
+  );
+}
+
 const projects: Project[] = [
   {
     id: "searchlight",
@@ -323,7 +339,7 @@ export default function Home() {
             <span className="availability-dot" /> Bengaluru · Software engineer
           </p>
           <h1 className="hero-enter hero-enter-two">
-            I build intelligent products for the <em>real-time web.</em>
+            I BUILD WHAT I&apos;M CURIOUS ABOUT. <em>I LEARN WHAT IT TAKES.</em>
           </h1>
           <p className="hero-summary hero-enter hero-enter-three">
             Full-stack engineer working across AI, collaborative systems, developer
@@ -541,8 +557,8 @@ export default function Home() {
             retrieval, collaborative software, networking, and secure full-stack architecture.
           </p>
           <div className="about-links">
-            <a href="https://github.com/Anmol-001" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/anmol-kumar-17a292137/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Anmol-001" target="_blank" rel="noreferrer"><GitHubIcon /><span>GitHub ↗</span></a>
+            <a href="https://www.linkedin.com/in/anmol-kumar-17a292137/" target="_blank" rel="noreferrer"><LinkedInIcon /><span>LinkedIn ↗</span></a>
             <button type="button" onClick={() => setBotOpen(true)}>Ask about my work ✦</button>
           </div>
         </div>

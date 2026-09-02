@@ -844,6 +844,8 @@ h1,
 .about-copy > p { max-width: 44rem; margin: 2rem 0; color: var(--ink-soft); font-size: 0.92rem; font-weight: 700; line-height: 1.75; }
 .about-links { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
 .about-links a, .about-links button { border: 2px solid var(--ink-soft); border-radius: 0; background: var(--paper-bright); box-shadow: 3px 3px 0 var(--ink-soft); color: var(--green); cursor: pointer; padding: 0.75rem; font: 700 0.66rem var(--font-body); text-transform: uppercase; }
+.about-links a { display: inline-flex; align-items: center; gap: 0.55rem; }
+.about-links a svg { width: 1rem; height: 1rem; flex: 0 0 auto; fill: currentColor; }
 .about-links a:hover, .about-links button:hover { box-shadow: 1px 1px 0 var(--ink-soft); transform: translate(2px, 2px); }
 
 .contact-section {

@@ -229,9 +229,7 @@ export default function Home() {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("portfolio-theme");
-    const useDarkTheme = savedTheme
-      ? savedTheme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const useDarkTheme = savedTheme === "dark";
     setDarkMode(useDarkTheme);
     document.documentElement.dataset.theme = useDarkTheme ? "dark" : "light";
   }, []);

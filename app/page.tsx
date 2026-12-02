@@ -133,16 +133,8 @@ const projects: Project[] = [
 
 const projectGroups = Array.from(
   { length: Math.ceil(projects.length / 2) },
-  (_, groupIndex) => [
-    projects[groupIndex * 2],
-    projects[(groupIndex * 2 + 1) % projects.length],
-  ],
+  (_, groupIndex) => projects.slice(groupIndex * 2, groupIndex * 2 + 2),
 );
-const carouselProjectGroups = [
-  projectGroups[projectGroups.length - 1],
-  ...projectGroups,
-  projectGroups[0],
-];
 
 const prompts = [
   "What is Anmol building now?",
@@ -207,8 +199,6 @@ function findBotReply(question: string): BotReply {
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [activeProjectGroupIndex, setActiveProjectGroupIndex] = useState(0);
-  const [carouselPosition, setCarouselPosition] = useState(1);
-  const [carouselTransitionEnabled, setCarouselTransitionEnabled] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [botOpen, setBotOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -265,28 +255,20 @@ export default function Home() {
   function jumpToWork(id: string) {
     const projectIndex = projects.findIndex((project) => project.id === id);
     if (projectIndex >= 0) {
-      const groupIndex = Math.floor(projectIndex / 2);
-      setCarouselTransitionEnabled(false);
-      setActiveProjectGroupIndex(groupIndex);
-      setCarouselPosition(groupIndex + 1);
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => setCarouselTransitionEnabled(true)));
+      setActiveProjectGroupIndex(Math.floor(projectIndex / 2));
     }
     setBotOpen(false);
     window.setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 180);
   }
 
   function moveProject(direction: -1 | 1) {
-    setCarouselTransitionEnabled(true);
-    setActiveProjectGroupIndex((current) => (current + direction + projectGroups.length) % projectGroups.length);
-    setCarouselPosition((current) => current + direction);
+    setActiveProjectGroupIndex((current) =>
+      Math.min(Math.max(current + direction, 0), projectGroups.length - 1),
+    );
   }
 
-  function finishProjectTransition() {
-    if (carouselPosition !== 0 && carouselPosition !== projectGroups.length + 1) return;
-    setCarouselTransitionEnabled(false);
-    setCarouselPosition(carouselPosition === 0 ? projectGroups.length : 1);
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => setCarouselTransitionEnabled(true)));
-  }
+  const isFirstProjectGroup = activeProjectGroupIndex === 0;
+  const isLastProjectGroup = activeProjectGroupIndex === projectGroups.length - 1;
 
   function toggleTheme() {
     setDarkMode((current) => {
@@ -414,6 +396,7 @@ export default function Home() {
               className="project-carousel-arrow project-carousel-arrow-previous"
               type="button"
               onClick={() => moveProject(-1)}
+              disabled={isFirstProjectGroup}
               aria-label="Show previous project pair"
             >
               ←
@@ -421,35 +404,29 @@ export default function Home() {
 
             <div className="project-carousel-viewport">
               <div
-                className={`project-carousel-track ${carouselTransitionEnabled ? "" : "is-snapping"}`}
-                onTransitionEnd={finishProjectTransition}
+                className="project-carousel-track"
                 style={{
-                  transform: `translateX(-${carouselPosition * 100}%)`,
+                  transform: `translateX(-${activeProjectGroupIndex * 100}%)`,
                 }}
               >
-              {carouselProjectGroups.map((projectGroup, index) => {
-                const isClone = index === 0 || index === carouselProjectGroups.length - 1;
-                const groupIndex = index - 1;
-                const isHidden = isClone || groupIndex !== activeProjectGroupIndex;
+              {projectGroups.map((projectGroup, groupIndex) => {
+                const isHidden = groupIndex !== activeProjectGroupIndex;
 
                 return (
                   <div
                     aria-hidden={isHidden}
-                    aria-label={`Project set ${((groupIndex + projectGroups.length) % projectGroups.length) + 1} of ${projectGroups.length}`}
+                    aria-label={`Project set ${groupIndex + 1} of ${projectGroups.length}`}
                     className="project-carousel-group"
                     inert={isHidden ? true : undefined}
-                    key={`project-group-${index}`}
+                    key={`project-group-${groupIndex}`}
                     role="group"
                   >
-                    {projectGroup.map((project, projectPosition) => {
-                      const projectIndex = projects.findIndex((item) => item.id === project.id);
-                      const hasCanonicalId = !isClone && groupIndex === Math.floor(projectIndex / 2);
-
+                    {projectGroup.map((project) => {
                       return (
                         <article
                           className={`project-card project-${project.tone}`}
-                          id={hasCanonicalId ? project.id : undefined}
-                          key={`${project.id}-${index}-${projectPosition}`}
+                          id={project.id}
+                          key={project.id}
                         >
                           <div className="project-copy">
                             <div className="project-number">{project.index} / {String(projects.length).padStart(2, "0")}</div>
@@ -494,6 +471,7 @@ export default function Home() {
               className="project-carousel-arrow project-carousel-arrow-next"
               type="button"
               onClick={() => moveProject(1)}
+              disabled={isLastProjectGroup}
               aria-label="Show next project pair"
             >
               →

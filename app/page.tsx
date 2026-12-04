@@ -331,6 +331,7 @@ export default function Home() {
             <span className="availability-dot" /> Bengaluru · Software engineer
           </p>
           <h1 className="hero-enter hero-enter-two">
+            <span className="hero-name">Anmol Kumar</span>
             I BUILD WHAT I&apos;M CURIOUS ABOUT. <em>I LEARN WHAT IT TAKES.</em>
           </h1>
           <p className="hero-summary hero-enter hero-enter-three">
@@ -533,7 +534,14 @@ export default function Home() {
 
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div className="about-portrait reveal">
-          <img src="/anmol-kumar-introduction.jpg" alt="Pixel art portrait of Anmol Kumar" />
+          <img
+            src="/anmol-kumar-photo.jpg"
+            alt="Portrait of Anmol Kumar smiling in a navy suit and white shirt"
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+          />
           <span>ANMOL KUMAR · BENGALURU</span>
         </div>
         <div className="about-copy reveal">

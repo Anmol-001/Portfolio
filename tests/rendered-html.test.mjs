@@ -33,6 +33,15 @@ test("server-renders Anmol's portfolio", async () => {
   assert.match(html, /I BUILD WHAT I(&#x27;|')M CURIOUS ABOUT/);
   assert.match(html, /<h1[^>]*>\s*<span class="hero-name">Anmol Kumar<\/span>/, "H1 must include the name");
   assert.match(html, /anmol-kumar-photo\.jpg/);
+
+  // Star projects lead, and the section is scroll-driven rather than arrow-driven.
+  const order = ["docask", "meetspace", "searchlight", "peerflow", "spidey-tracker"].map((id) =>
+    html.indexOf(`id="${id}"`),
+  );
+  assert.ok(order.every((position) => position > 0), "every project card renders");
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "projects render in priority order");
+  assert.doesNotMatch(html, /project-carousel-arrow/);
+  assert.match(html, /class="projects-scroll"/);
   assert.doesNotMatch(html, /localhost:3000/, "metadata must not point at localhost");
   assert.match(html, /portfolio\.anmolkumar562003\.workers\.dev\/og\.jpg/);
   assert.match(html, /application\/ld\+json/);

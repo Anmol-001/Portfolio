@@ -68,19 +68,19 @@ function LinkedInIcon() {
 
 const projects: Project[] = [
   {
-    id: "searchlight",
+    id: "docask",
     index: "01",
-    title: "Searchlight",
-    eyebrow: "SEO opportunity intelligence",
+    title: "DocAsk",
+    eyebrow: "AI document intelligence",
     summary:
-      "A production-shaped SEO intelligence platform that scans a site, researches live search results and competitors, and turns the evidence into a prioritized opportunity report.",
+      "A full-stack PDF question-answering product that retrieves evidence, maintains context, and produces grounded answers with citations.",
     proof:
-      "Combines secure bounded crawling, Serper and Google Ads signals, competitor analysis, deterministic scoring, Gemini synthesis, PostgreSQL persistence, and staged background processing.",
-    skills: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini", "SEO Intelligence"],
-    repository: "https://github.com/Anmol-001/SEO-Opportunity-Analyzer",
-    live: "https://searchlight-ten.vercel.app",
+      "Combines RAG, Gemini, LangChain, MongoDB Atlas Vector Search, JWT authentication, multi-tenant isolation, and rate limiting.",
+    skills: ["Next.js", "TypeScript", "RAG", "Gemini", "LangChain", "Vector Search"],
+    repository: "https://github.com/Anmol-001/DocAsk",
+    live: "https://doc-ask-pi.vercel.app",
     tone: "acid",
-    interfaceLabel: "SCAN / RESEARCH / PRIORITIZE",
+    interfaceLabel: "INGEST / RETRIEVE / ANSWER",
   },
   {
     id: "meetspace",
@@ -97,19 +97,19 @@ const projects: Project[] = [
     interfaceLabel: "SYNC / BUILD / SPEAK",
   },
   {
-    id: "docask",
+    id: "searchlight",
     index: "03",
-    title: "DocAsk",
-    eyebrow: "AI document intelligence",
+    title: "Searchlight",
+    eyebrow: "SEO opportunity intelligence",
     summary:
-      "A full-stack PDF question-answering product that retrieves evidence, maintains context, and produces grounded answers with citations.",
+      "A production-shaped SEO intelligence platform that scans a site, researches live search results and competitors, and turns the evidence into a prioritized opportunity report.",
     proof:
-      "Combines RAG, Gemini, LangChain, MongoDB Atlas Vector Search, JWT authentication, multi-tenant isolation, and rate limiting.",
-    skills: ["Next.js", "TypeScript", "RAG", "Gemini", "LangChain", "Vector Search"],
-    repository: "https://github.com/Anmol-001/DocAsk",
-    live: "https://doc-ask-pi.vercel.app",
+      "Combines secure bounded crawling, Serper and Google Ads signals, competitor analysis, deterministic scoring, Gemini synthesis, PostgreSQL persistence, and staged background processing.",
+    skills: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Gemini", "SEO Intelligence"],
+    repository: "https://github.com/Anmol-001/SEO-Opportunity-Analyzer",
+    live: "https://searchlight-ten.vercel.app",
     tone: "acid",
-    interfaceLabel: "INGEST / RETRIEVE / ANSWER",
+    interfaceLabel: "SCAN / RESEARCH / PRIORITIZE",
   },
   {
     id: "peerflow",
@@ -141,10 +141,32 @@ const projects: Project[] = [
   },
 ];
 
-const projectGroups = Array.from(
-  { length: Math.ceil(projects.length / 2) },
-  (_, groupIndex) => projects.slice(groupIndex * 2, groupIndex * 2 + 2),
-);
+// Scroll-driven project section. On wide, tall-enough screens (and when the
+// visitor hasn't asked for reduced motion) the section pins and the cards slide
+// sideways as the page scrolls. Everywhere else the cards simply stack.
+const PROJECT_SCROLL_QUERY =
+  "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+// Share of each step during which the current card holds still before sliding.
+const PROJECT_HOLD = 0.3;
+// Extra steps the last card stays pinned before the page moves on.
+const PROJECT_END_HOLD = 0.5;
+const PROJECT_STEPS = projects.length - 1;
+const PROJECT_SCROLL_UNITS = PROJECT_STEPS + PROJECT_END_HOLD;
+
+function projectPositionFromProgress(progress: number): number {
+  const unit = progress * PROJECT_SCROLL_UNITS;
+  if (unit >= PROJECT_STEPS) return PROJECT_STEPS;
+  const step = Math.floor(unit);
+  const local = Math.min(Math.max((unit - step - PROJECT_HOLD) / (1 - PROJECT_HOLD), 0), 1);
+  return step + local * local * (3 - 2 * local);
+}
+
+function projectProgressForIndex(index: number): number {
+  const unit = index < PROJECT_STEPS ? index + PROJECT_HOLD / 2 : PROJECT_STEPS + PROJECT_END_HOLD / 2;
+  return unit / PROJECT_SCROLL_UNITS;
+}
+
+const pad = (value: number) => String(value).padStart(2, "0");
 
 const prompts = [
   "What is Anmol building now?",
@@ -215,7 +237,11 @@ function findBotReply(question: string): BotReply {
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeProjectGroupIndex, setActiveProjectGroupIndex] = useState(0);
+  const [activeProject, setActiveProject] = useState(0);
+  const activeProjectRef = useRef(0);
+  const projectScrollRef = useRef<HTMLDivElement>(null);
+  const projectPinRef = useRef<HTMLDivElement>(null);
+  const projectTrackRef = useRef<HTMLDivElement>(null);
   const darkMode = useSyncExternalStore(subscribeToTheme, readDarkMode, readServerDarkMode);
   const [botOpen, setBotOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -232,6 +258,64 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Move the project cards sideways in step with vertical scrolling.
+  useEffect(() => {
+    const scroller = projectScrollRef.current;
+    const pin = projectPinRef.current;
+    const track = projectTrackRef.current;
+    if (!scroller || !pin || !track) return;
+
+    const media = window.matchMedia(PROJECT_SCROLL_QUERY);
+    let stops: number[] = [];
+    let frame = 0;
+
+    const measure = () => {
+      const cards = Array.from(track.children) as HTMLElement[];
+      const maxShift = Math.max(0, track.scrollWidth - track.clientWidth);
+      stops = cards.map((card) => Math.min(card.offsetLeft, maxShift));
+    };
+
+    const update = () => {
+      frame = 0;
+      let position = 0;
+      if (media.matches && stops.length > 1) {
+        const distance = scroller.offsetHeight - window.innerHeight;
+        const progress =
+          distance > 0 ? Math.min(Math.max(-scroller.getBoundingClientRect().top / distance, 0), 1) : 0;
+        position = projectPositionFromProgress(progress);
+        const from = Math.floor(position);
+        const to = Math.min(from + 1, stops.length - 1);
+        const shift = stops[from] + (stops[to] - stops[from]) * (position - from);
+        track.style.transform = `translate3d(${-shift}px, 0, 0)`;
+      } else {
+        track.style.transform = "";
+      }
+      pin.style.setProperty("--project-progress", String(position / PROJECT_STEPS));
+      const active = Math.round(position);
+      activeProjectRef.current = active;
+      setActiveProject(active);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const remeasure = () => {
+      measure();
+      schedule();
+    };
+
+    remeasure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", remeasure);
+    media.addEventListener("change", remeasure);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", remeasure);
+      media.removeEventListener("change", remeasure);
+    };
   }, []);
 
   useEffect(() => {
@@ -262,23 +346,36 @@ export default function Home() {
     askPortfolio(question);
   }
 
+  function scrollToProject(index: number) {
+    const scroller = projectScrollRef.current;
+    const card = document.getElementById(projects[index].id);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
+
+    if (!scroller || !window.matchMedia(PROJECT_SCROLL_QUERY).matches) {
+      card?.scrollIntoView({ behavior, block: "start" });
+      return;
+    }
+
+    const distance = scroller.offsetHeight - window.innerHeight;
+    const top = scroller.getBoundingClientRect().top + window.scrollY + projectProgressForIndex(index) * distance;
+    window.scrollTo({ top, behavior });
+  }
+
   function jumpToWork(id: string) {
     const projectIndex = projects.findIndex((project) => project.id === id);
-    if (projectIndex >= 0) {
-      setActiveProjectGroupIndex(Math.floor(projectIndex / 2));
-    }
     setBotOpen(false);
-    window.setTimeout(() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }), 180);
+    if (projectIndex < 0) return;
+    // Wait for the Ask Anmol panel to release the page scroll lock first.
+    window.setTimeout(() => scrollToProject(projectIndex), 180);
   }
 
-  function moveProject(direction: -1 | 1) {
-    setActiveProjectGroupIndex((current) =>
-      Math.min(Math.max(current + direction, 0), projectGroups.length - 1),
-    );
+  // Keyboard users tabbing into a card that is off to the side: bring it into view.
+  function handleProjectFocus(index: number) {
+    if (index !== activeProjectRef.current && window.matchMedia(PROJECT_SCROLL_QUERY).matches) {
+      scrollToProject(index);
+    }
   }
-
-  const isFirstProjectGroup = activeProjectGroupIndex === 0;
-  const isLastProjectGroup = activeProjectGroupIndex === projectGroups.length - 1;
 
   function toggleTheme() {
     const nextTheme = darkMode ? "light" : "dark";
@@ -392,103 +489,81 @@ export default function Home() {
           </div>
           <p>
             Each project is matched to the engineering question it answers best.
-            Move through the paired sets or ask the portfolio for a direct route.
+            Keep scrolling to move through them, or ask the portfolio for a direct route.
           </p>
         </div>
 
-        <div className="project-carousel" role="region" aria-roledescription="carousel" aria-label="Featured projects">
-          <div className="project-carousel-controls">
-            <p className="project-carousel-status" aria-live="polite" aria-atomic="true">
-              <span>Set {String(activeProjectGroupIndex + 1).padStart(2, "0")} / {String(projectGroups.length).padStart(2, "0")}</span>
-              {projectGroups[activeProjectGroupIndex].map((project) => project.title).join(" + ")}
-            </p>
-          </div>
-
-          <div className="project-carousel-stage">
-            <button
-              className="project-carousel-arrow project-carousel-arrow-previous"
-              type="button"
-              onClick={() => moveProject(-1)}
-              disabled={isFirstProjectGroup}
-              aria-label="Show previous project pair"
-            >
-              ←
-            </button>
-
-            <div className="project-carousel-viewport">
-              <div
-                className="project-carousel-track"
-                style={{
-                  transform: `translateX(-${activeProjectGroupIndex * 100}%)`,
-                }}
-              >
-              {projectGroups.map((projectGroup, groupIndex) => {
-                const isHidden = groupIndex !== activeProjectGroupIndex;
-
-                return (
-                  <div
-                    aria-hidden={isHidden}
-                    aria-label={`Project set ${groupIndex + 1} of ${projectGroups.length}`}
-                    className="project-carousel-group"
-                    inert={isHidden ? true : undefined}
-                    key={`project-group-${groupIndex}`}
-                    role="group"
-                  >
-                    {projectGroup.map((project) => {
-                      return (
-                        <article
-                          className={`project-card project-${project.tone}`}
-                          id={project.id}
-                          key={project.id}
-                        >
-                          <div className="project-copy">
-                            <div className="project-number">{project.index} / {String(projects.length).padStart(2, "0")}</div>
-                            <p className="project-eyebrow">{project.eyebrow}</p>
-                            <h3>{project.title}</h3>
-                            <p className="project-summary">{project.summary}</p>
-                            <p className="project-proof"><span>Evidence</span>{project.proof}</p>
-                            <ul className="skill-list" aria-label={`${project.title} technologies`}>
-                              {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
-                            </ul>
-                            <div className="project-links">
-                              {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live product ↗</a>}
-                              <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
-                            </div>
-                          </div>
-
-                          <div className="project-visual" aria-hidden="true">
-                            <div className="visual-topbar">
-                              <span>{project.interfaceLabel}</span><i /><i /><i />
-                            </div>
-                            <div className="visual-canvas">
-                              <div className="visual-sidebar">
-                                <i /><i /><i /><i />
-                              </div>
-                              <div className="visual-main">
-                                <span className="visual-command">{project.title.toUpperCase()} / ACTIVE</span>
-                                <div className="visual-lines"><i /><i /><i /><i /><i /></div>
-                                <div className="visual-signal"><b /><b /><b /></div>
-                              </div>
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-              </div>
+        <div
+          className="projects-scroll"
+          ref={projectScrollRef}
+          style={{ "--project-scroll-units": PROJECT_SCROLL_UNITS } as React.CSSProperties}
+        >
+          <div className="projects-pin" ref={projectPinRef}>
+            <div className="project-progress">
+              <p className="project-progress-count">
+                <span>{pad(activeProject + 1)} / {pad(projects.length)}</span>
+              </p>
+              <ol className="project-progress-list" aria-label="Jump to a project">
+                {projects.map((project, index) => (
+                  <li key={project.id}>
+                    <button
+                      type="button"
+                      aria-current={index === activeProject ? "true" : undefined}
+                      onClick={() => scrollToProject(index)}
+                    >
+                      {project.title}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <p className="project-scroll-hint" aria-hidden="true">Scroll ↓</p>
+              <span className="project-progress-bar" aria-hidden="true"><i /></span>
             </div>
 
-            <button
-              className="project-carousel-arrow project-carousel-arrow-next"
-              type="button"
-              onClick={() => moveProject(1)}
-              disabled={isLastProjectGroup}
-              aria-label="Show next project pair"
-            >
-              →
-            </button>
+            <div className="projects-viewport">
+              <div className="projects-track" ref={projectTrackRef}>
+                {projects.map((project, index) => (
+                  <article
+                    className={`project-card project-${project.tone}`}
+                    id={project.id}
+                    key={project.id}
+                    aria-label={`${project.title}, project ${index + 1} of ${projects.length}`}
+                    onFocus={() => handleProjectFocus(index)}
+                  >
+                    <div className="project-copy">
+                      <div className="project-number">{project.index} / {pad(projects.length)}</div>
+                      <p className="project-eyebrow">{project.eyebrow}</p>
+                      <h3>{project.title}</h3>
+                      <p className="project-summary">{project.summary}</p>
+                      <p className="project-proof"><span>Evidence</span>{project.proof}</p>
+                      <ul className="skill-list" aria-label={`${project.title} technologies`}>
+                        {project.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                      </ul>
+                      <div className="project-links">
+                        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live product ↗</a>}
+                        <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
+                      </div>
+                    </div>
+
+                    <div className="project-visual" aria-hidden="true">
+                      <div className="visual-topbar">
+                        <span>{project.interfaceLabel}</span><i /><i /><i />
+                      </div>
+                      <div className="visual-canvas">
+                        <div className="visual-sidebar">
+                          <i /><i /><i /><i />
+                        </div>
+                        <div className="visual-main">
+                          <span className="visual-command">{project.title.toUpperCase()} / ACTIVE</span>
+                          <div className="visual-lines"><i /><i /><i /><i /><i /></div>
+                          <div className="visual-signal"><b /><b /><b /></div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

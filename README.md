@@ -7,7 +7,7 @@ The personal portfolio of Anmol Kumar, a software engineer who builds AI product
 ## What's on the page
 
 - **Hero**: who I am, what I build, and a direct way to get in touch.
-- **Selected work**: five projects, each with a short summary, an "Evidence" line naming what was actually built, the tech stack, and links to the repository and live product.
+- **Selected work**: five projects, led by DocAsk and MeetSpace, each with a short summary, an "Evidence" line naming what was actually built, the tech stack, and links to the repository and live product. On desktop the section stays in place and the cards slide sideways as you scroll; on phones, short screens or with reduced motion they stack vertically.
 - **Experience and skills**: internship, education and grouped technical skills.
 - **Ask Anmol**: a small assistant in the navigation bar. Ask something like *"Has he built with WebRTC?"* and it sends you to the project that answers it. It uses keyword routing over the portfolio's own content (no LLM calls), so it only answers from what's documented on the page and says so when it can't.
 - **Light and dark themes**: the choice is remembered and applied before first paint.
@@ -16,9 +16,9 @@ The personal portfolio of Anmol Kumar, a software engineer who builds AI product
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [Searchlight](https://github.com/Anmol-001/SEO-Opportunity-Analyzer) ([live](https://searchlight-ten.vercel.app)) | SEO opportunity intelligence: crawls a site, researches search results and competitors, outputs a prioritized report | Next.js, TypeScript, Prisma, PostgreSQL, Gemini |
-| [MeetSpace](https://github.com/Anmol-001/MeetSpace) | Real-time collaborative developer workspace with shared editing, voice and sandboxed code execution | Go, React, WebSockets, WebRTC, PostgreSQL |
 | [DocAsk](https://github.com/Anmol-001/DocAsk) ([live](https://doc-ask-pi.vercel.app)) | PDF question answering with retrieval-grounded, cited answers | Next.js, TypeScript, LangChain, Gemini, vector search |
+| [MeetSpace](https://github.com/Anmol-001/MeetSpace) | Real-time collaborative developer workspace with shared editing, voice and sandboxed code execution | Go, React, WebSockets, WebRTC, PostgreSQL |
+| [Searchlight](https://github.com/Anmol-001/SEO-Opportunity-Analyzer) ([live](https://searchlight-ten.vercel.app)) | SEO opportunity intelligence: crawls a site, researches search results and competitors, outputs a prioritized report | Next.js, TypeScript, Prisma, PostgreSQL, Gemini |
 | [PeerFlow](https://github.com/Anmol-001/PeerFlow) | LAN peer-to-peer desktop app for discovery, messaging and resumable file transfer | Python, PyQt5, TCP |
 | [spidey-tracker](https://github.com/Anmol-001/spidey-tracker) | Incident-tracking monorepo with validation, JWT auth and RBAC | React, Express, MongoDB, TypeScript, Zod |
 

@@ -1296,3 +1296,17 @@ html[data-theme="dark"] .bot-search-mark { color: var(--green); }
   line-height: 1.4;
   text-shadow: none;
 }
+
+/* Inline text link that routes to a project card in the carousel. */
+.inline-link {
+  border: 0;
+  background: none;
+  color: var(--green);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.inline-link:hover { color: var(--rust); }

@@ -30,7 +30,10 @@ test("server-renders Anmol's portfolio", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Anmol Kumar — Software Engineer<\/title>/i);
-  assert.match(html, /I build intelligent products for the/);
+  assert.match(html, /I BUILD WHAT I(&#x27;|')M CURIOUS ABOUT/);
+  assert.doesNotMatch(html, /localhost:3000/, "metadata must not point at localhost");
+  assert.match(html, /portfolio\.anmolkumar562003\.workers\.dev\/og\.jpg/);
+  assert.match(html, /application\/ld\+json/);
   assert.match(html, /Ask Anmol/);
   assert.match(html, /MeetSpace/);
   assert.match(html, /DocAsk/);
@@ -47,10 +50,10 @@ test("removes all starter-preview surfaces", async () => {
   assert.match(page, /Ask Anmol/);
   assert.match(page, /prefers-reduced-motion|botOpen/);
   assert.match(layout, /Anmol Kumar — Software Engineer/);
-  assert.match(layout, /og\.png/);
+  assert.match(layout, /og\.jpg/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
   await assert.rejects(access(new URL("../app/_sites-preview", import.meta.url)));
-  await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../public/og.jpg", import.meta.url));
   await access(new URL("../docs/PORTFOLIO_PRD.md", import.meta.url));
   await access(root);
 });

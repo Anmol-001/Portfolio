@@ -1,6 +1,16 @@
 "use client";
 
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const THEME_EVENT = "portfolio-theme-change";
+
+function subscribeToTheme(onChange: () => void) {
+  window.addEventListener(THEME_EVENT, onChange);
+  return () => window.removeEventListener(THEME_EVENT, onChange);
+}
+
+const readDarkMode = () => document.documentElement.dataset.theme === "dark";
+const readServerDarkMode = () => false;
 
 type Project = {
   id: string;
@@ -171,12 +181,19 @@ const botRoutes = [
   },
 ];
 
+// Match whole words (optionally plural) so short terms such as "ai", "go" or
+// "api" don't fire inside unrelated words like "email", "google" or "capital".
+function mentionsTerm(text: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text);
+}
+
 function findBotReply(question: string): BotReply {
   const normalized = question.toLowerCase();
   const route = botRoutes
     .map((candidate) => ({
       ...candidate,
-      score: candidate.terms.filter((term) => normalized.includes(term)).length,
+      score: candidate.terms.filter((term) => mentionsTerm(normalized, term)).length,
     }))
     .sort((a, b) => b.score - a.score)[0];
 
@@ -199,7 +216,7 @@ function findBotReply(question: string): BotReply {
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [activeProjectGroupIndex, setActiveProjectGroupIndex] = useState(0);
-  const [darkMode, setDarkMode] = useState(false);
+  const darkMode = useSyncExternalStore(subscribeToTheme, readDarkMode, readServerDarkMode);
   const [botOpen, setBotOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -215,13 +232,6 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
-    const useDarkTheme = savedTheme === "dark";
-    setDarkMode(useDarkTheme);
-    document.documentElement.dataset.theme = useDarkTheme ? "dark" : "light";
   }, []);
 
   useEffect(() => {
@@ -271,12 +281,14 @@ export default function Home() {
   const isLastProjectGroup = activeProjectGroupIndex === projectGroups.length - 1;
 
   function toggleTheme() {
-    setDarkMode((current) => {
-      const nextThemeIsDark = !current;
-      document.documentElement.dataset.theme = nextThemeIsDark ? "dark" : "light";
-      window.localStorage.setItem("portfolio-theme", nextThemeIsDark ? "dark" : "light");
-      return nextThemeIsDark;
-    });
+    const nextTheme = darkMode ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // Storage can be unavailable (private mode, blocked cookies); the toggle still works for this visit.
+    }
+    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   return (

@@ -162,7 +162,7 @@ const botRoutes = [
   {
     terms: ["ai", "rag", "llm", "gemini", "document", "vector", "langchain"],
     projectId: "docask",
-    text: "Yes. DocAsk is the clearest evidence: a full-stack, retrieval-augmented PDF Q&A product with context-grounded responses, citations, authentication, and conversational memory.",
+    text: "Yes. DocAsk is the clearest evidence: a full-stack, retrieval-augmented PDF Q&A product with context-grounded responses, citations, authentication, and conversational memory. It started as his internship work at Xapotech Systems, which he then continued on his own.",
   },
   {
     terms: ["real-time", "realtime", "collaboration", "websocket", "webrtc", "developer tool", "go"],
@@ -331,6 +331,7 @@ export default function Home() {
             <span className="availability-dot" /> Bengaluru · Software engineer
           </p>
           <h1 className="hero-enter hero-enter-two">
+            <span className="hero-name">Anmol Kumar</span>
             I BUILD WHAT I&apos;M CURIOUS ABOUT. <em>I LEARN WHAT IT TAKES.</em>
           </h1>
           <p className="hero-summary hero-enter hero-enter-three">
@@ -514,7 +515,13 @@ export default function Home() {
           <article className="timeline-row">
             <p>Jun—Aug 2025</p>
             <div><h3>Software Engineering Intern</h3><span>Xapotech Systems · New Delhi</span></div>
-            <p>Built an AI-powered document Q&amp;A workflow spanning RAG retrieval, grounded answers, and a full-stack product surface.</p>
+            <p>
+              Built an AI document Q&amp;A workflow: PDF ingestion, RAG retrieval, and grounded
+              answers behind a full-stack interface. I later continued it independently as{" "}
+              <button className="inline-link" type="button" onClick={() => jumpToWork("docask")}>
+                DocAsk ↘
+              </button>
+            </p>
           </article>
           <article className="timeline-row">
             <p>2022—2026</p>
@@ -533,7 +540,14 @@ export default function Home() {
 
       <section className="about-section" id="about" aria-labelledby="about-title">
         <div className="about-portrait reveal">
-          <img src="/anmol-kumar-introduction.jpg" alt="Pixel art portrait of Anmol Kumar" />
+          <img
+            src="/anmol-kumar-photo.jpg"
+            alt="Portrait of Anmol Kumar smiling in a navy suit and white shirt"
+            width={800}
+            height={800}
+            loading="lazy"
+            decoding="async"
+          />
           <span>ANMOL KUMAR · BENGALURU</span>
         </div>
         <div className="about-copy reveal">

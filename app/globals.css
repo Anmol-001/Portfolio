@@ -1286,3 +1286,27 @@ html[data-theme="dark"] .bot-search-mark { color: var(--green); }
   .theme-toggle { width: 2.65rem; height: 2.65rem; padding: 0; }
   .theme-toggle-label { position: absolute; overflow: hidden; width: 1px; height: 1px; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 }
+
+/* Name line inside the hero H1: visible identity for recruiters and search, sized below the tagline. */
+.hero-name {
+  display: block;
+  margin-bottom: 0.85em;
+  color: var(--ink);
+  font-size: max(0.5em, 0.9rem);
+  line-height: 1.4;
+  text-shadow: none;
+}
+
+/* Inline text link that routes to a project card in the carousel. */
+.inline-link {
+  border: 0;
+  background: none;
+  color: var(--green);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.inline-link:hover { color: var(--rust); }

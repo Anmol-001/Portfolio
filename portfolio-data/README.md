@@ -16,7 +16,7 @@ The original square portrait for the introduction card is preserved unchanged at
 
 Keep this file as the master source. Generate appropriately cropped and compressed WebP or AVIF derivatives once the final card dimensions and responsive breakpoints are established.
 
-An 800 × 800 JPEG derivative is published at `public/anmol-kumar-photo.jpg` and used in the About section; the hero uses the pixel-art portrait at `public/anmol-kumar-introduction.jpg`.
+This photo is not published on the site. The site uses only the pixel-art portrait at `public/anmol-kumar-introduction.jpg`.
 
 ## Public identity and contact
 

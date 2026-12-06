@@ -614,17 +614,6 @@ export default function Home() {
       </section>
 
       <section className="about-section" id="about" aria-labelledby="about-title">
-        <div className="about-portrait reveal">
-          <img
-            src="/anmol-kumar-photo.jpg"
-            alt="Portrait of Anmol Kumar smiling in a navy suit and white shirt"
-            width={800}
-            height={800}
-            loading="lazy"
-            decoding="async"
-          />
-          <span>ANMOL KUMAR · BENGALURU</span>
-        </div>
         <div className="about-copy reveal">
           <p className="section-kicker">About</p>
           <h2 id="about-title">Curious enough to go deep. Practical enough to ship.</h2>

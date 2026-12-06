@@ -1343,3 +1343,7 @@ html[data-theme="dark"] .bot-search-mark { color: var(--green); }
   text-underline-offset: 0.2em;
 }
 .inline-link:hover { color: var(--rust); }
+
+/* About is text-only (no portrait): one column, content kept to a readable width. */
+.about-section { min-height: auto; grid-template-columns: minmax(0, 1fr); }
+.about-copy { width: 100%; max-width: 60rem; margin-inline: auto; }

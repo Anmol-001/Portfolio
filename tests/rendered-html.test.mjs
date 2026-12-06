@@ -32,7 +32,8 @@ test("server-renders Anmol's portfolio", async () => {
   assert.match(html, /<title>Anmol Kumar — Software Engineer<\/title>/i);
   assert.match(html, /I BUILD WHAT I(&#x27;|')M CURIOUS ABOUT/);
   assert.match(html, /<h1[^>]*>\s*<span class="hero-name">Anmol Kumar<\/span>/, "H1 must include the name");
-  assert.match(html, /anmol-kumar-photo\.jpg/);
+  assert.doesNotMatch(html, /anmol-kumar-photo/, "the real photo must not be published");
+  assert.match(html, /anmol-kumar-introduction\.jpg/);
 
   // Star projects lead, and the section is scroll-driven rather than arrow-driven.
   const order = ["docask", "meetspace", "searchlight", "peerflow", "spidey-tracker"].map((id) =>
@@ -67,6 +68,7 @@ test("removes all starter-preview surfaces", async () => {
   await assert.rejects(access(new URL("../app/chatgpt-auth.ts", import.meta.url)));
   await assert.rejects(access(new URL("../examples", import.meta.url)));
   await assert.rejects(access(new URL("../db", import.meta.url)));
+  await assert.rejects(access(new URL("../public/anmol-kumar-photo.jpg", import.meta.url)));
   await access(new URL("../public/og.jpg", import.meta.url));
   await access(new URL("../docs/PORTFOLIO_PRD.md", import.meta.url));
   await access(root);

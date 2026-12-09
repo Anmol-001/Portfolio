@@ -12,6 +12,13 @@ function subscribeToTheme(onChange: () => void) {
 const readDarkMode = () => document.documentElement.dataset.theme === "dark";
 const readServerDarkMode = () => false;
 
+type ProjectVideoSource = {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+};
+
 type Project = {
   id: string;
   index: string;
@@ -24,6 +31,7 @@ type Project = {
   live?: string;
   tone: string;
   interfaceLabel: string;
+  video?: ProjectVideoSource;
 };
 
 type BotReply = {
@@ -227,6 +235,65 @@ const botRoutes = [
 function mentionsTerm(text: string, term: string): boolean {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(?<![a-z0-9])${escaped}s?(?![a-z0-9])`).test(text);
+}
+
+// Hover-to-play needs a real hover pointer and a visitor who hasn't asked for
+// reduced motion. Everyone else starts the demo with the play button.
+const HOVER_PLAY_QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function setCardVideoPlaying(card: HTMLElement, play: boolean) {
+  const video = card.querySelector("video");
+  // Touch screens fire emulated mouseenter/mouseleave around every tap; only a
+  // real hover pointer should drive playback, or a tap on ▶ would be undone.
+  if (!video || !window.matchMedia(HOVER_PLAY_QUERY).matches) return;
+  if (play) void video.play().catch(() => undefined);
+  else video.pause();
+}
+
+function ProjectVideo({ title, video }: { title: string; video: ProjectVideoSource }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  function toggle() {
+    const element = videoRef.current;
+    if (!element) return;
+    if (element.paused) void element.play().catch(() => undefined);
+    else element.pause();
+  }
+
+  return (
+    <div className="visual-video" style={{ aspectRatio: `${video.width} / ${video.height}` }}>
+      <video
+        ref={videoRef}
+        src={video.src}
+        poster={video.poster}
+        width={video.width}
+        height={video.height}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={`${title} demo video, no sound`}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        className="video-toggle"
+        type="button"
+        aria-label={playing ? `Pause ${title} demo` : `Play ${title} demo`}
+        aria-pressed={playing}
+        onClick={toggle}
+      >
+        <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
+      </button>
+      {!playing && (
+        <span className="video-hint" aria-hidden="true">
+          <span className="video-hint-hover">Hover to play demo</span>
+          <span className="video-hint-tap">Press ▶ to play demo</span>
+        </span>
+      )}
+    </div>
+  );
 }
 
 function findBotReply(question: string): BotReply {
@@ -548,6 +615,8 @@ export default function Home() {
                     key={project.id}
                     aria-label={`${project.title}, project ${index + 1} of ${projects.length}`}
                     onFocus={() => handleProjectFocus(index)}
+                    onMouseEnter={(event) => setCardVideoPlaying(event.currentTarget, true)}
+                    onMouseLeave={(event) => setCardVideoPlaying(event.currentTarget, false)}
                   >
                     <div className="project-copy">
                       <div className="project-number">{project.index} / {pad(projects.length)}</div>
@@ -566,6 +635,14 @@ export default function Home() {
                       </div>
                     </div>
 
+                    {project.video ? (
+                      <div className="project-visual has-video">
+                        <div className="visual-topbar" aria-hidden="true">
+                          <span>{project.interfaceLabel}</span><i /><i /><i />
+                        </div>
+                        <ProjectVideo title={project.title} video={project.video} />
+                      </div>
+                    ) : (
                     <div className="project-visual" aria-hidden="true">
                       <div className="visual-topbar">
                         <span>{project.interfaceLabel}</span><i /><i /><i />
@@ -581,6 +658,7 @@ export default function Home() {
                         </div>
                       </div>
                     </div>
+                    )}
                   </article>
                 ))}
               </div>

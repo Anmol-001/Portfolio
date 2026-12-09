@@ -43,6 +43,16 @@ test("server-renders Anmol's portfolio", async () => {
   assert.deepEqual([...order].sort((a, b) => a - b), order, "projects render in priority order");
   assert.doesNotMatch(html, /project-carousel-arrow/);
   assert.match(html, /class="projects-scroll"/);
+
+  // Demo videos: poster-first, muted, loaded only on demand; spidey-tracker keeps its illustration.
+  for (const id of ["docask", "meetspace", "publisher", "searchlight", "peerflow"]) {
+    assert.match(html, new RegExp(`<video[^>]*src="/videos/${id}\\.mp4"`), `${id} has a demo video`);
+    await access(new URL(`../public/videos/${id}.mp4`, import.meta.url));
+    await access(new URL(`../public/videos/${id}-poster.jpg`, import.meta.url));
+  }
+  assert.equal((html.match(/<video /g) ?? []).length, 5);
+  assert.match(html, /<video[^>]*muted/);
+  assert.match(html, /<video[^>]*preload="none"/);
   assert.doesNotMatch(html, /localhost:3000/, "metadata must not point at localhost");
   assert.match(html, /portfolio\.anmolkumar562003\.workers\.dev\/og\.jpg/);
   assert.match(html, /application\/ld\+json/);

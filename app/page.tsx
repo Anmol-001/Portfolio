@@ -20,7 +20,7 @@ type Project = {
   summary: string;
   proof: string;
   skills: string[];
-  repository: string;
+  repository?: string;
   live?: string;
   tone: string;
   interfaceLabel: string;
@@ -97,8 +97,22 @@ const projects: Project[] = [
     interfaceLabel: "SYNC / BUILD / SPEAK",
   },
   {
-    id: "searchlight",
+    id: "publisher",
     index: "03",
+    title: "PubliSHer",
+    eyebrow: "Shopify content publishing",
+    summary:
+      "A multi-store publishing workspace where Shopify merchants write blog articles, pages, and products, preview them safely, and publish straight to their store. A demo mode lets anyone try the editor without connecting a store.",
+    proof:
+      "Implements Shopify OAuth with one-time state and HMAC verification, AES-GCM-encrypted access tokens kept server-side, sanitized iframe previews with an SEO result preview, and Admin GraphQL publishing for articles, pages, and products.",
+    skills: ["TanStack Start", "React", "TypeScript", "Supabase", "Shopify GraphQL", "OAuth"],
+    live: "https://shopify-content-publisher.lovable.app",
+    tone: "coral",
+    interfaceLabel: "CONNECT / COMPOSE / PUBLISH",
+  },
+  {
+    id: "searchlight",
+    index: "04",
     title: "Searchlight",
     eyebrow: "SEO opportunity intelligence",
     summary:
@@ -113,7 +127,7 @@ const projects: Project[] = [
   },
   {
     id: "peerflow",
-    index: "04",
+    index: "05",
     title: "PeerFlow",
     eyebrow: "Peer-to-peer desktop systems",
     summary:
@@ -127,7 +141,7 @@ const projects: Project[] = [
   },
   {
     id: "spidey-tracker",
-    index: "05",
+    index: "06",
     title: "spidey-tracker",
     eyebrow: "Secure MERN architecture",
     summary:
@@ -192,6 +206,11 @@ const botRoutes = [
     text: "MeetSpace is Anmol's strongest real-time systems example. It brings collaborative code editing, WebSocket synchronization, WebRTC voice, code execution, and workspace access control together.",
   },
   {
+    terms: ["shopify", "publisher", "publishing", "graphql", "oauth", "ecommerce", "e-commerce", "store", "merchant", "cms"],
+    projectId: "publisher",
+    text: "PubliSHer is Anmol's Shopify publishing app: merchants connect their store through OAuth, write articles, pages, and products, preview them in a sanitized view, and publish them through the Shopify Admin GraphQL API. Access tokens are encrypted and stay on the server.",
+  },
+  {
     terms: ["network", "p2p", "peer", "socket", "tcp", "desktop", "python", "file transfer"],
     projectId: "peerflow",
     text: "PeerFlow demonstrates networking and desktop engineering through LAN discovery, direct TCP transfers, resumable downloads, integrity verification, and peer messaging.",
@@ -222,7 +241,7 @@ function findBotReply(question: string): BotReply {
   if (!route || route.score === 0) {
     return {
       role: "bot",
-      text: "I don't have enough verified portfolio evidence to answer that confidently. Try asking about Searchlight, AI, real-time collaboration, backend architecture, networking, or Anmol's featured projects.",
+      text: "I don't have enough verified portfolio evidence to answer that confidently. Try asking about AI, real-time collaboration, Shopify publishing, SEO, backend architecture, networking, or Anmol's featured projects.",
     };
   }
 
@@ -485,7 +504,7 @@ export default function Home() {
         <div className="work-heading reveal">
           <div>
             <p className="section-kicker">Selected work · 2025—2026</p>
-            <h2 id="work-title">Five systems.<br />Five kinds of proof.</h2>
+            <h2 id="work-title">Six systems.<br />Six kinds of proof.</h2>
           </div>
           <p>
             Each project is matched to the engineering question it answers best.
@@ -541,7 +560,9 @@ export default function Home() {
                       </ul>
                       <div className="project-links">
                         {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live product ↗</a>}
-                        <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
+                        {project.repository && (
+                          <a href={project.repository} target="_blank" rel="noreferrer">View repository ↗</a>
+                        )}
                       </div>
                     </div>
 

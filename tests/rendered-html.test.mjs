@@ -36,7 +36,7 @@ test("server-renders Anmol's portfolio", async () => {
   assert.match(html, /anmol-kumar-introduction\.jpg/);
 
   // Star projects lead, and the section is scroll-driven rather than arrow-driven.
-  const order = ["docask", "meetspace", "searchlight", "peerflow", "spidey-tracker"].map((id) =>
+  const order = ["docask", "meetspace", "publisher", "searchlight", "peerflow", "spidey-tracker"].map((id) =>
     html.indexOf(`id="${id}"`),
   );
   assert.ok(order.every((position) => position > 0), "every project card renders");

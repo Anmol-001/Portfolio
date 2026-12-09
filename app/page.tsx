@@ -89,6 +89,7 @@ const projects: Project[] = [
     live: "https://doc-ask-pi.vercel.app",
     tone: "acid",
     interfaceLabel: "INGEST / RETRIEVE / ANSWER",
+    video: { src: "/videos/docask.mp4", poster: "/videos/docask-poster.jpg", width: 1280, height: 720 },
   },
   {
     id: "meetspace",
@@ -103,6 +104,7 @@ const projects: Project[] = [
     repository: "https://github.com/Anmol-001/MeetSpace",
     tone: "cobalt",
     interfaceLabel: "SYNC / BUILD / SPEAK",
+    video: { src: "/videos/meetspace.mp4", poster: "/videos/meetspace-poster.jpg", width: 1280, height: 720 },
   },
   {
     id: "publisher",
@@ -117,6 +119,7 @@ const projects: Project[] = [
     live: "https://shopify-content-publisher.lovable.app",
     tone: "coral",
     interfaceLabel: "CONNECT / COMPOSE / PUBLISH",
+    video: { src: "/videos/publisher.mp4", poster: "/videos/publisher-poster.jpg", width: 1280, height: 720 },
   },
   {
     id: "searchlight",
@@ -132,6 +135,7 @@ const projects: Project[] = [
     live: "https://searchlight-ten.vercel.app",
     tone: "acid",
     interfaceLabel: "SCAN / RESEARCH / PRIORITIZE",
+    video: { src: "/videos/searchlight.mp4", poster: "/videos/searchlight-poster.jpg", width: 1280, height: 720 },
   },
   {
     id: "peerflow",
@@ -146,6 +150,7 @@ const projects: Project[] = [
     repository: "https://github.com/Anmol-001/PeerFlow",
     tone: "violet",
     interfaceLabel: "DISCOVER / TRANSFER / VERIFY",
+    video: { src: "/videos/peerflow.mp4", poster: "/videos/peerflow-poster.jpg", width: 1280, height: 720 },
   },
   {
     id: "spidey-tracker",

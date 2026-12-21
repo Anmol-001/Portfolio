@@ -4,13 +4,13 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-async function render() {
+async function send(request) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    request,
     {
       ASSETS: {
         fetch: async () => new Response("Not found", { status: 404 }),
@@ -22,6 +22,39 @@ async function render() {
     },
   );
 }
+
+function render() {
+  return send(new Request("http://localhost/", { headers: { accept: "text/html" } }));
+}
+
+test("worker only accepts GET and HEAD, so posts never reach React's action decoder", async () => {
+  const form = new FormData();
+  form.append("hello", "world");
+  for (const request of [
+    new Request("http://localhost/", { method: "POST", body: form }),
+    new Request("http://localhost/", {
+      method: "POST",
+      headers: { "next-action": "0".repeat(40), "content-type": "text/plain;charset=UTF-8" },
+      body: '["hello"]',
+    }),
+    new Request("http://localhost/", { method: "PUT", body: "x" }),
+  ]) {
+    const response = await send(request);
+    assert.equal(response.status, 405, `${request.method} must be rejected`);
+    assert.equal(response.headers.get("allow"), "GET, HEAD");
+  }
+  const head = await send(new Request("http://localhost/", { method: "HEAD", headers: { accept: "text/html" } }));
+  assert.equal(head.status, 200);
+});
+
+test("pages carry security headers", async () => {
+  const response = await render();
+  assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+  assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin");
+  assert.match(response.headers.get("permissions-policy") ?? "", /camera=\(\)/);
+});
 
 test("server-renders Anmol's portfolio", async () => {
   const response = await render();
